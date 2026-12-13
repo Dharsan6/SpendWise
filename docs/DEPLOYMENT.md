@@ -47,9 +47,11 @@ MySQL 8.4 is attached only to the internal `private` Docker bridge network (`330
 
 ### Publish through GitHub Actions
 
-Set the repository variable `DOCKERHUB_USERNAME` and repository secret `DOCKERHUB_TOKEN` with write access to both image repositories. In **Actions → SpendWise CI → Run workflow**, select `main`. Only this manual run on main publishes images. After the test and build jobs pass, the workflow pushes both architectures, pulls the images on the temporary runner and checks all three services. A failed runtime check leaves the pushed tags in place.
+Set the repository variable `DOCKERHUB_USERNAME` and repository secret `DOCKERHUB_TOKEN` with write access to both image repositories. In **Actions → SpendWise CI → Run workflow**, select `main`. Only this manual run on `main` publishes images. After the test and build jobs pass, the workflow pushes multi-platform manifests (`linux/amd64` and `linux/arm64`) tagged `:1.0.0`, `:latest`, and `:${GITHUB_SHA}`, then pulls and verifies all three services with `docker-compose.prod.yml`.
 
-After a successful run, set `IMAGE_TAG` to the full commit SHA in your production environment. The workflow leaves `latest` and `1.0.0` unchanged.
+Verified published images:
+- Frontend: `https://hub.docker.com/r/dharsan6/spendwise-frontend` (`1.0.0`, `latest` — `linux/amd64`, `linux/arm64`)
+- Backend: `https://hub.docker.com/r/dharsan6/spendwise-backend` (`1.0.0`, `latest` — `linux/amd64`, `linux/arm64`)
 
 ### Publish from your computer
 

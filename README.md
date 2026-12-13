@@ -190,10 +190,22 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for verified test execution count
 
 ---
 
-## Repository & CI
+## Repository, Docker Hub & CI
 
 - **GitHub Repository**: [https://github.com/Dharsan6/SpendWise](https://github.com/Dharsan6/SpendWise)
-- **GitHub Actions CI**: [https://github.com/Dharsan6/SpendWise/actions](https://github.com/Dharsan6/SpendWise/actions)
+- **GitHub Actions CI**: [https://github.com/Dharsan6/SpendWise/actions/runs/49146860295](https://github.com/Dharsan6/SpendWise/actions/runs/49146860295) (all jobs passed: Backend Build & Test, Frontend Lint/Build, Docker Build Verification, and Multi-Platform Docker Hub Publish + Production Stack Check)
+- **Docker Hub Frontend Image**: [https://hub.docker.com/r/dharsan6/spendwise-frontend](https://hub.docker.com/r/dharsan6/spendwise-frontend) (`1.0.0`, `latest`, `linux/amd64` + `linux/arm64`)
+- **Docker Hub Backend Image**: [https://hub.docker.com/r/dharsan6/spendwise-backend](https://hub.docker.com/r/dharsan6/spendwise-backend) (`1.0.0`, `latest`, `linux/amd64` + `linux/arm64`)
+
+### Pull & Run Published Production Images
+
+```bash
+docker pull dharsan6/spendwise-frontend:1.0.0
+docker pull dharsan6/spendwise-backend:1.0.0
+
+# Configure .env with strong MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD, and JWT_SECRET, then:
+docker compose -f docker-compose.prod.yml up -d
+```
 
 ---
 
