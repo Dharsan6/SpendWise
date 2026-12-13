@@ -100,7 +100,10 @@ jobs:
         run: |
           for service in backend frontend; do
             docker buildx build --platform linux/amd64,linux/arm64 --push \
-              -t "$DOCKERHUB_USERNAME/spendwise-$service:$IMAGE_TAG" "./$service"
+              -t "$DOCKERHUB_USERNAME/spendwise-$service:1.0.0" \
+              -t "$DOCKERHUB_USERNAME/spendwise-$service:latest" \
+              -t "$DOCKERHUB_USERNAME/spendwise-$service:$IMAGE_TAG" \
+              "./$service"
           done
       - name: Check production stack on the temporary runner
         run: |
@@ -111,3 +114,4 @@ jobs:
           docker compose pull
           docker compose up -d --wait --wait-timeout 240
           curl -fsS http://localhost:3000/ | grep -q 'id="root"'
+          curl -fsS http://localhost:3000/actuator/health | grep -q '"UP"'
