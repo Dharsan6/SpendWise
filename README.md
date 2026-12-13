@@ -190,6 +190,13 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for verified test execution count
 
 ---
 
+## Repository & CI
+
+- **GitHub Repository**: [https://github.com/Dharsan6/SpendWise](https://github.com/Dharsan6/SpendWise)
+- **GitHub Actions CI**: [https://github.com/Dharsan6/SpendWise/actions](https://github.com/Dharsan6/SpendWise/actions)
+
+---
+
 ## Documentation Index
 
 - [Architecture Overview](docs/ARCHITECTURE.md)
