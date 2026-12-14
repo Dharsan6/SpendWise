@@ -76,3 +76,11 @@ Then deploy using `docker-compose.prod.yml` (with `.env` configured including `D
 ```bash
 docker compose -f docker-compose.prod.yml up -d
 ```
+
+## Public Cloud Deployment (Vercel + Railway)
+
+- **Frontend (Vercel)**: Deployed from `frontend/` using [frontend/vercel.json](../frontend/vercel.json) with `/api/*`, `/swagger-ui/*`, `/v3/api-docs*` reverse-proxy rewrites and SPA fallback (`/*` → `/index.html`).
+  - Live URL: `https://spendwise-seven-pink.vercel.app`
+- **Backend & Database (Railway)**: Deployed `dharsan6/spendwise-backend:1.0.0` (`spendwise-backend`) connected over Railway private networking to persistent managed `MySQL` (`mysql-volume`, Flyway v1 applied).
+  - Live Backend URL: `https://spendwise-backend-production-da2ee07e.up.railway.app`
+  - Environment variables configured in Railway: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ORIGIN`, `PORT`, `SERVER_PORT`.

@@ -63,3 +63,13 @@ Executed `verify.mjs` against `http://localhost:3000`:
 - Verified mobile viewport (`390×844`) with zero horizontal overflow and responsive stacked transaction cards
 - **Console errors:** `0` | **Page errors:** `0` | **Unexpected HTTP 4xx/5xx responses:** `0`
 - Captured screenshots stored in `docs/screenshots/` (`01-landing.png` through `10-mobile-transactions.png`)
+
+---
+
+## 6. Public Cloud Deployment Verification (Vercel + Railway)
+
+Verified live against `https://spendwise-seven-pink.vercel.app` (backed by `https://spendwise-backend-production-da2ee07e.up.railway.app` and Railway managed MySQL):
+
+- **Health & Swagger**: `https://spendwise-backend-production-da2ee07e.up.railway.app/actuator/health` returned `{"status":"UP","groups":["liveness","readiness"]}`; `/swagger-ui/index.html` returned HTTP `200`.
+- **SPA Refresh Routes**: Direct HTTP GET on `/`, `/login`, `/register`, `/overview`, `/transactions`, `/budgets`, `/analytics`, `/categories`, `/settings` all returned HTTP `200`.
+- **Public API & Playwright Chrome E2E**: Verified registration, login, income/expense transaction CRUD, hard browser reload on `/transactions` and `/budgets`, near-limit budget alerts, Recharts rendering on `/analytics` and `/overview`, sign-out, and re-login persistence (`0` console errors, `0` page errors, `0` HTTP errors).

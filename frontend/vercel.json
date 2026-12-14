@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://spendwise-backend-production-da2ee07e.up.railway.app/api/$1"
+    },
+    {
+      "source": "/swagger-ui/(.*)",
+      "destination": "https://spendwise-backend-production-da2ee07e.up.railway.app/swagger-ui/$1"
+    },
+    {
+      "source": "/v3/api-docs(.*)",
+      "destination": "https://spendwise-backend-production-da2ee07e.up.railway.app/v3/api-docs$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

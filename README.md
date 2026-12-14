@@ -190,6 +190,13 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for verified test execution count
 
 ---
 
+## Live Public & Local Deployments
+
+- **Public Web App (Vercel)**: [https://spendwise-seven-pink.vercel.app](https://spendwise-seven-pink.vercel.app)
+- **Public Backend API (Railway)**: [https://spendwise-backend-production-da2ee07e.up.railway.app](https://spendwise-backend-production-da2ee07e.up.railway.app)
+- **Public Swagger UI**: [https://spendwise-seven-pink.vercel.app/swagger-ui/index.html](https://spendwise-seven-pink.vercel.app/swagger-ui/index.html)
+- **Local Docker Web App**: [http://localhost:3000](http://localhost:3000)
+
 ## Repository, Docker Hub & CI
 
 - **GitHub Repository**: [https://github.com/Dharsan6/SpendWise](https://github.com/Dharsan6/SpendWise)

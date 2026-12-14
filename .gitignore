@@ -5,3 +5,5 @@
 .DS_Store
 *.log
 *.iml
+.vercel
+.env*.local
